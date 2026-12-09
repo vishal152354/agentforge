@@ -2,7 +2,7 @@ import type { Guard, GuardStage, RunEvent, RunStatus, ToolDefinition } from "@ag
 import { generateText, type ModelMessage, type ToolSet, tool } from "ai";
 import { BudgetExceeded, BudgetTracker } from "./budget.ts";
 import { EventBus } from "./events.ts";
-import { costUsd, errorMessage, withFallbacks } from "./gateway.ts";
+import { costUsd, errorMessage, isRetryable, withFallbacks } from "./gateway.ts";
 import { type GuardOutcome, runGuards } from "./guards.ts";
 import { type LoadedAgent, loadAgents } from "./loader.ts";
 import { type Embedder, Memory, resolveEmbedder } from "./memory.ts";
@@ -650,20 +650,4 @@ export class Harness {
 
 function hash(s: string): string {
   return Bun.hash(s).toString(36);
-}
-
-/**
- * Worth another attempt later? Client errors (bad request, auth, not found) won't fix
- * themselves; timeouts, rate limits, 5xx and network errors usually do. Unknown errors retry.
- */
-export function isRetryable(err: unknown): boolean {
-  const e = err as { statusCode?: number; isRetryable?: boolean; name?: string };
-  if (typeof e?.statusCode === "number") {
-    return (
-      e.statusCode === 408 || e.statusCode === 409 || e.statusCode === 429 || e.statusCode >= 500
-    );
-  }
-  if (e?.isRetryable === false) return false;
-  if (e?.name === "AI_NoSuchToolError" || e?.name === "AI_InvalidPromptError") return false;
-  return true;
 }

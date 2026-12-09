@@ -107,11 +107,13 @@ function scaffold(name: string) {
     join(dir, "agent.ts"),
     `import { injectionHeuristic, piiRedactor } from "@agentforge/core";
 import { defineAgent } from "@agentforge/sdk";
+import { FALLBACKS, MODEL } from "../models.ts";
 
 export default defineAgent({
   name: "${name}",
   description: "",
-  model: "anthropic/claude-opus-5-5",
+  model: MODEL,
+  fallbacks: FALLBACKS,
   budget: { maxSteps: 10, maxUsd: 1 },
   guards: { input: [injectionHeuristic, piiRedactor], output: [piiRedactor] },
 });

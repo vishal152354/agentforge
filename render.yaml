@@ -8,8 +8,8 @@ services:
     plan: free
     healthCheckPath: /healthz
     envVars:
-      - key: FORGE_MODEL
-        value: mock/scripted # offline mock model; set ANTHROPIC_API_KEY and remove this to use Claude
+      - key: OPENROUTER_API_KEY
+        sync: false # Render asks you for this when you apply the blueprint; it is never stored in the repo
       - key: FORGE_EMBED_MODEL
         value: mock/hash
       - key: FORGE_DB

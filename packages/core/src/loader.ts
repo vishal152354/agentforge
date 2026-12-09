@@ -22,9 +22,13 @@ export async function loadAgent(dir: string): Promise<LoadedAgent> {
   const definition = mod.default as AgentDefinition;
   if (!definition) throw new Error(`${abs}/agent.ts has no default export`);
   const config = AgentConfigSchema.parse({ ...definition, name: definition.name || basename(abs) });
+  // Env overrides for every agent: FORGE_MODEL, and FORGE_FALLBACKS as a comma-separated list.
   if (process.env.FORGE_MODEL) {
     config.model = process.env.FORGE_MODEL;
-    config.fallbacks = [];
+    config.fallbacks = (process.env.FORGE_FALLBACKS || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
   }
   const md = join(abs, "instructions.md");
   if (existsSync(md))

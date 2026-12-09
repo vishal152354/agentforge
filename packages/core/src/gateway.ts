@@ -39,6 +39,18 @@ export function resolveModel(id: string): LanguageModel {
         baseURL: process.env.VLLM_BASE_URL || "http://localhost:8000/v1",
         apiKey: process.env.VLLM_API_KEY,
       })(model);
+    case "openrouter": {
+      // e.g. openrouter/google/gemma-4-31b-it:free — everything after "openrouter/" is the model id.
+      const apiKey = process.env.OPENROUTER_API_KEY;
+      if (!apiKey)
+        throw Object.assign(new Error("OPENROUTER_API_KEY is not set"), { statusCode: 401 });
+      return createOpenAICompatible({
+        name: "openrouter",
+        baseURL: "https://openrouter.ai/api/v1",
+        apiKey,
+        headers: { "X-Title": "AgentForge" },
+      })(model);
+    }
     case "mock":
       return createScriptedModel();
     default:
@@ -79,10 +91,26 @@ export async function withFallbacks<T>(
   throw lastError;
 }
 
-function isRetryable(err: unknown): boolean {
-  const e = err as { statusCode?: number; isRetryable?: boolean };
-  if (typeof e?.isRetryable === "boolean") return e.isRetryable;
-  if (typeof e?.statusCode === "number") return e.statusCode === 429 || e.statusCode >= 500;
+/**
+ * Worth trying again? Used for in-call retries here and for run-level retries in the queue.
+ * Timeouts, rate limits, 5xx and network errors usually clear up; bad requests, missing or
+ * invalid keys (400/401/403/404, "API key is missing") never will. Unknown errors retry.
+ */
+export function isRetryable(err: unknown): boolean {
+  const e = err as { statusCode?: number; isRetryable?: boolean; name?: string };
+  if (typeof e?.statusCode === "number") {
+    return (
+      e.statusCode === 408 || e.statusCode === 409 || e.statusCode === 429 || e.statusCode >= 500
+    );
+  }
+  if (e?.isRetryable === false) return false;
+  const permanent = [
+    "AI_LoadAPIKeyError",
+    "AI_NoSuchToolError",
+    "AI_InvalidPromptError",
+    "AI_NoSuchModelError",
+  ];
+  if (e?.name && permanent.includes(e.name)) return false;
   return true;
 }
 
