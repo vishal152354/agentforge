@@ -1,0 +1,10 @@
+node_modules
+dist
+.forge
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+.DS_Store
+.claude/settings.local.json

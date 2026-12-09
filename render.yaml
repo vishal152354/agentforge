@@ -1,0 +1,18 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# Free instances have no persistent disk and sleep after ~15 min idle, so the SQLite
+# file in /tmp is wiped on every restart: runs, approvals and memory don't survive.
+services:
+  - type: web
+    name: agentforge
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: FORGE_MODEL
+        value: mock/scripted # offline mock model; set ANTHROPIC_API_KEY and remove this to use Claude
+      - key: FORGE_EMBED_MODEL
+        value: mock/hash
+      - key: FORGE_DB
+        value: /tmp/forge.db
+      - key: FORGE_API_KEY
+        generateValue: true # Render creates a random key; find it under the service's Environment tab

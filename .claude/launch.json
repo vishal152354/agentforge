@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "forge",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["apps/server/src/index.ts"],
+      "port": 4000,
+      "env": { "FORGE_MODEL": "mock/scripted", "FORGE_DB": ".forge/dev.db", "FORGE_EMBED_MODEL": "mock/hash" }
+    }
+  ]
+}

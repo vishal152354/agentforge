@@ -1,0 +1,10 @@
+{
+  "name": "@agentforge/agents",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@agentforge/sdk": "workspace:*",
+    "@agentforge/core": "workspace:*",
+    "zod": "^4.0.0"
+  }
+}

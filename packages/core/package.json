@@ -1,0 +1,15 @@
+{
+  "name": "@agentforge/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@agentforge/sdk": "workspace:*",
+    "@ai-sdk/anthropic": "latest",
+    "@ai-sdk/openai-compatible": "latest",
+    "ai": "latest",
+    "drizzle-orm": "latest",
+    "zod": "^4.0.0"
+  }
+}

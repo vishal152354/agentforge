@@ -1,0 +1,24 @@
+{
+  "name": "agentforge",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "agents"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '@agentforge/server' dev",
+    "dev:ui": "bun run --filter '@agentforge/dashboard' dev",
+    "forge": "bun apps/cli/src/index.ts",
+    "typecheck": "tsc -b",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/bun": "latest",
+    "typescript": "^5.9.0"
+  }
+}

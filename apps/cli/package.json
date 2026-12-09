@@ -1,0 +1,16 @@
+{
+  "name": "@agentforge/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "forge": "src/index.ts"
+  },
+  "scripts": {
+    "build": "cd ../.. && bun build apps/cli/src/index.ts --compile --outfile dist/forge"
+  },
+  "dependencies": {
+    "@agentforge/core": "workspace:*",
+    "@agentforge/sdk": "workspace:*",
+    "@agentforge/server": "workspace:*"
+  }
+}

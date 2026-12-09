@@ -1,0 +1,16 @@
+{
+  "name": "@agentforge/server",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "cd ../.. && bun --watch apps/server/src/index.ts",
+    "start": "cd ../.. && bun apps/server/src/index.ts"
+  },
+  "dependencies": {
+    "@agentforge/core": "workspace:*",
+    "hono": "latest",
+    "drizzle-orm": "latest",
+    "zod": "^4.0.0"
+  }
+}

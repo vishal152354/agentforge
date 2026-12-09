@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+**/dist
+.forge
+.git
+.claude
+.env
+*.db
+*.db-*
+.DS_Store
